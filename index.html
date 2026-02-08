@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Service Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">QuickServe</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#booking">Book Now</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Book Local Services In Minutes</h1>
+        <p>
+          Home cleaning, appliance repair, and more — trusted professionals at your doorstep with instant booking.
+        </p>
+        <a href="#booking" class="btn btn-primary hero-cta">Book a Service</a>
+      </div>
+
+      <div class="hero-card hero-with-image">
+        <img
+          src="assets/services.jpg"
+          alt="Professional cleaning at home"
+          class="hero-image"
+          onerror="this.src='https://placehold.co/600x400/020617/94a3b8?text=Local+Services';"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2>Popular Services</h2>
+      <p class="section-subtitle">
+        Choose from our most booked services in your locality.
+      </p>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-image-wrapper">
+            <img
+              src="assets/cleaning-service.jpeg"
+              alt="Home cleaning service"
+              onerror="this.src='https://placehold.co/600x400/020617/94a3b8?text=Home+Cleaning';"
+            />
+          </div>
+          <div class="service-content">
+            <div class="service-icon">🏠</div>
+            <h3>Home Cleaning</h3>
+            <p>Full‑home and kitchen deep cleaning with eco‑friendly products.</p>
+            <span class="chip">From ₹899</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-image-wrapper">
+            <img
+              src="assets/home-appliance-repair.jpg"
+              alt="AC and appliance repair"
+              onerror="this.src='https://placehold.co/600x400/020617/94a3b8?text=Appliance+Repair';"
+            />
+          </div>
+          <div class="service-content">
+            <div class="service-icon">🛠️</div>
+            <h3>AC & Appliance Repair</h3>
+            <p>AC, fridge, and washing machine service by certified technicians.</p>
+            <span class="chip chip-alt">From ₹499</span>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-image-wrapper">
+            <img
+              src="assets/saloon.jpeg"
+              alt="Salon at home"
+              onerror="this.src='https://placehold.co/600x400/020617/94a3b8?text=Salon+At+Home';"
+            />
+          </div>
+          <div class="service-content">
+            <div class="service-icon">💇‍♂️</div>
+            <h3>Salon at Home</h3>
+            <p>Haircuts, grooming, and beauty services at your doorstep.</p>
+            <span class="chip">From ₹399</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form + Calendar -->
+  <section class="booking" id="booking">
+    <div class="container booking-inner">
+      <div class="booking-copy">
+        <h2>Book Your Service</h2>
+        <p>
+          Fill in your details and we’ll confirm your booking by call or WhatsApp within a few minutes.
+        </p>
+        <ul class="booking-points">
+          <li>Service window: 8:00 AM – 9:00 PM</li>
+          <li>Instant confirmation for today and tomorrow</li>
+          <li>No advance payment required</li>
+        </ul>
+
+        <!-- Booking calendar -->
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button type="button" id="calPrev" class="cal-nav">&lt;</button>
+            <div id="calMonthLabel" class="cal-month-label"></div>
+            <button type="button" id="calNext" class="cal-nav">&gt;</button>
+          </div>
+          <div class="calendar-grid" id="bookingCalendar">
+            <!-- days rendered by JS -->
+          </div>
+          <p class="calendar-helper">
+            Tap a date to auto‑fill the booking form.
+          </p>
+        </div>
+      </div>
+
+      <form class="booking-form" id="bookingForm">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" required placeholder="Your name" />
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" required placeholder="+91 XXXXX XXXXX" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="serviceType">Service</label>
+            <select id="serviceType" required>
+              <option value="">Select a service</option>
+              <option value="home-cleaning">Home Cleaning</option>
+              <option value="appliance-repair">AC & Appliance Repair</option>
+              <option value="salon">Salon at Home</option>
+              <option value="other">Other Local Service</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="date">Preferred date</label>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <label for="timeSlot">Time slot</label>
+            <select id="timeSlot" required>
+              <option value="">Select a time slot</option>
+              <option>8:00 – 10:00 AM</option>
+              <option>10:00 AM – 12:00 PM</option>
+              <option>1:00 – 4:00 PM</option>
+              <option>4:00 – 7:00 PM</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="area">Area / Locality</label>
+            <input type="text" id="area" required placeholder="Eg. Anna Nagar" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="notes">Notes (optional)</label>
+          <textarea id="notes" rows="3" placeholder="Any specific instructions?"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Confirm Booking Request
+        </button>
+
+        <p class="form-helper" id="formMessage">
+          We will never share your details with third parties.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <h2>Why Customers Trust Us</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Verified Partners</h3>
+          <p>Background‑checked professionals with ID verification and ratings.</p>
+        </div>
+        <div class="why-card">
+          <h3>Transparent Pricing</h3>
+          <p>No hidden charges — you see the estimate before you book.</p>
+        </div>
+        <div class="why-card">
+          <h3>Fast Support</h3>
+          <p>Support team available on call and WhatsApp for any issues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + Google Map -->
+  <section class="contact" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-details">
+        <h2>Contact & Service Area</h2>
+        <p>We serve major areas in your city and nearby localities.</p>
+        <p><strong>Phone:</strong> +91-98765-43210</p>
+        <p><strong>WhatsApp:</strong> +91-98765-43210</p>
+        <p><strong>Email:</strong> support@quickserve.local</p>
+        <p><strong>Address:</strong> 123, Main Road, Your City, India</p>
+      </div>
+
+      <div class="contact-map-wrapper">
+        <div class="contact-map">
+          <!-- Replace src with your own embedded map -->
+          <iframe
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3915.7894928000003!2d76.955832!3d11.016844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba857f5e3d8c3ff%3A0xabcdef1234567890!2sYour%20Service%20Location!5e0!3m2!1sen!2sin!4v1700000000000">
+          </iframe>
+        </div>
+        <span class="chip chip-alt">Tap to open directions in Google Maps</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> QuickServe. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
